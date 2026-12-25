@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { usePropertyStore } from '@/store/propertyStore'
 import { supabase } from '@/lib/supabase'
+import { isBookingPaused } from '@/lib/bookingPause'
 import { formatPrice, statusLabel, typeLabel } from '@/lib/utils'
 import './PropertyDetail.css'
 
@@ -142,6 +143,12 @@ export default function PropertyDetail() {
           <aside className="detail-sidebar">
             <div className="inquiry-card">
               <h3 className="inquiry-card__title">Enquire About This Property</h3>
+              {isBookingPaused(current.status) && (
+                <div className="inquiry-paused" role="status">
+                  <p><strong>Closed for new bookings until 15 January 2027.</strong> Existing bookings are not affected. Enquiries for stays from 16 January are welcome.</p>
+                  <p lang="th">ปิดรับจองใหม่ถึงวันที่ 15 มกราคม 2570 การจองเดิมไม่ได้รับผลกระทบ สอบถามการเข้าพักตั้งแต่ 16 มกราคมได้ตามปกติ</p>
+                </div>
+              )}
               {sent ? (
                 <div className="inquiry-success">
                   <span>✓</span>
